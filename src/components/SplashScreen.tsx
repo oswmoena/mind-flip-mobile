@@ -6,6 +6,7 @@ import Animated, {
 } from 'react-native-reanimated';
 import { StyleSheet, Text, View } from 'react-native';
 import { useEffect } from 'react';
+import { FullMetalLabsLogo } from './FullMetalLabsLogo';
 
 interface SplashScreenProps {
   visible: boolean;
@@ -13,11 +14,17 @@ interface SplashScreenProps {
 }
 
 export function SplashScreen({ visible, onHidden }: SplashScreenProps) {
-  const opacity = useSharedValue(1);
+  const opacity = useSharedValue(0);
 
+  // Fade in on mount
+  useEffect(() => {
+    opacity.value = withTiming(1, { duration: 600 });
+  }, [opacity]);
+
+  // Fade out when app is ready
   useEffect(() => {
     if (!visible) {
-      opacity.value = withTiming(0, { duration: 400 }, (finished) => {
+      opacity.value = withTiming(0, { duration: 500 }, (finished) => {
         if (finished) runOnJS(onHidden)();
       });
     }
@@ -27,12 +34,12 @@ export function SplashScreen({ visible, onHidden }: SplashScreenProps) {
 
   return (
     <Animated.View style={[styles.container, animStyle]} pointerEvents="none">
-      <View style={styles.brandContainer}>
-        <Text style={styles.title}>SoloJugar</Text>
+      <View style={styles.content}>
+        <FullMetalLabsLogo size={180} spin />
 
-        <View style={styles.badgeContainer}>
-          <Text style={styles.flagEmoji}>🇨🇱</Text>
-          <Text style={styles.badgeText}>DESARROLLADO EN CHILE</Text>
+        <View style={styles.wordmark}>
+          <Text style={styles.name}>FULL METAL LABS</Text>
+          <Text style={styles.sub}>SOFTWARE ENGINEERING</Text>
         </View>
       </View>
     </Animated.View>
@@ -47,34 +54,24 @@ const styles = StyleSheet.create({
     alignItems:      'center',
     zIndex:          999,
   },
-  brandContainer: {
+  content: {
     alignItems: 'center',
+    gap:        24,
   },
-  title: {
-    fontSize:      36,
-    fontWeight:    'bold',
-    color:         '#FFFFFF',
-    letterSpacing: 1.2,
-    marginBottom:  16,
+  wordmark: {
+    alignItems: 'center',
+    gap:        4,
   },
-  badgeContainer: {
-    flexDirection:    'row',
-    alignItems:       'center',
-    backgroundColor:  'rgba(255, 255, 255, 0.08)',
-    paddingHorizontal: 12,
-    paddingVertical:  6,
-    borderRadius:     20,
-    borderWidth:      1,
-    borderColor:      'rgba(255, 255, 255, 0.15)',
-    gap:              8,
+  name: {
+    fontSize:      22,
+    fontWeight:    '800',
+    color:         '#CBD5E1',
+    letterSpacing: 3,
   },
-  flagEmoji: {
-    fontSize: 16,
-  },
-  badgeText: {
-    color:         '#94A3B8',
+  sub: {
     fontSize:      11,
-    fontWeight:    '600',
-    letterSpacing: 1,
+    fontWeight:    '500',
+    color:         '#475569',
+    letterSpacing: 5,
   },
 });
