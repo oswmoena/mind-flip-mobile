@@ -20,9 +20,11 @@ export default function RootLayout() {
   useEffect(() => {
     async function prepare() {
       try {
-        await loadSavedLanguage();
+        await Promise.all([
+          loadSavedLanguage(),
+          new Promise(resolve => setTimeout(resolve, 2500)), // minimum splash hold
+        ]);
       } finally {
-        // Hide native splash, then let JS splash take over for the fade-out
         await ExpoSplash.hideAsync();
         setAppReady(true);
       }
