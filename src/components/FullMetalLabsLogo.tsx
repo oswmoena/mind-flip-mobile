@@ -1,17 +1,16 @@
 import { useEffect } from 'react';
+import { StyleSheet, View } from 'react-native';
 import Svg, {
-  G, Path, Circle, Line, Polyline,
+  Path, Circle, Line, Polyline,
   Defs, LinearGradient, Stop,
 } from 'react-native-svg';
 import Animated, {
   useSharedValue,
-  useAnimatedProps,
+  useAnimatedStyle,
   withRepeat,
   withTiming,
   Easing,
 } from 'react-native-reanimated';
-
-const AnimatedG = Animated.createAnimatedComponent(G);
 
 const GEAR_PATH =
   'M 186,42 L 214,42 L 219,70 A 132,132 0 0,1 251,79 L 269,57 L 293,71 L 284,98' +
@@ -42,76 +41,79 @@ export function FullMetalLabsLogo({ size = 200, spin = true }: Props) {
     }
   }, [spin, rotation]);
 
-  const gearProps = useAnimatedProps(() => ({
-    transform: [{ rotation: rotation.value, originX: 200, originY: 200 }],
+  const gearStyle = useAnimatedStyle(() => ({
+    transform: [{ rotate: `${rotation.value}deg` }],
   }));
 
   return (
-    <Svg viewBox="0 0 400 400" width={size} height={size}>
-      <Defs>
-        <LinearGradient id="fml-metal" x1="0%" y1="0%" x2="100%" y2="100%">
-          <Stop offset="0%"   stopColor="#E2E8F0" />
-          <Stop offset="35%"  stopColor="#94A3B8" />
-          <Stop offset="65%"  stopColor="#CBD5E1" />
-          <Stop offset="100%" stopColor="#475569" />
-        </LinearGradient>
-        <LinearGradient id="fml-dark" x1="0%" y1="0%" x2="0%" y2="100%">
-          <Stop offset="0%"   stopColor="#334155" />
-          <Stop offset="100%" stopColor="#0F172A" />
-        </LinearGradient>
-        <LinearGradient id="fml-cyan" x1="0%" y1="0%" x2="100%" y2="100%">
-          <Stop offset="0%"   stopColor="#38BDF8" />
-          <Stop offset="100%" stopColor="#0284C7" />
-        </LinearGradient>
-      </Defs>
+    <View style={{ width: size, height: size }}>
 
-      {/* Gear — rotates */}
-      <AnimatedG animatedProps={gearProps}>
+      {/* Gear — rotates via Animated.View (avoids react-native-svg transform parsing) */}
+      <Animated.View style={[StyleSheet.absoluteFill, gearStyle]}>
+        <Svg viewBox="0 0 400 400" width={size} height={size}>
+          <Defs>
+            <LinearGradient id="gear-metal" x1="0%" y1="0%" x2="100%" y2="100%">
+              <Stop offset="0%"   stopColor="#E2E8F0" />
+              <Stop offset="35%"  stopColor="#94A3B8" />
+              <Stop offset="65%"  stopColor="#CBD5E1" />
+              <Stop offset="100%" stopColor="#475569" />
+            </LinearGradient>
+          </Defs>
+          <Path fill="url(#gear-metal)" stroke="#1E293B" strokeWidth={3} d={GEAR_PATH} />
+        </Svg>
+      </Animated.View>
+
+      {/* Flask + rings — static layer on top */}
+      <Svg viewBox="0 0 400 400" width={size} height={size} style={StyleSheet.absoluteFill}>
+        <Defs>
+          <LinearGradient id="flask-dark" x1="0%" y1="0%" x2="0%" y2="100%">
+            <Stop offset="0%"   stopColor="#334155" />
+            <Stop offset="100%" stopColor="#0F172A" />
+          </LinearGradient>
+          <LinearGradient id="flask-metal" x1="0%" y1="0%" x2="100%" y2="100%">
+            <Stop offset="0%"   stopColor="#E2E8F0" />
+            <Stop offset="100%" stopColor="#475569" />
+          </LinearGradient>
+        </Defs>
+
+        {/* Inner rings */}
+        <Circle cx={200} cy={200} r={95} fill="none" stroke="#0F172A" strokeWidth={10} />
+        <Circle cx={200} cy={200} r={95} fill="none" stroke="#38BDF8"  strokeWidth={4}  />
+
+        {/* Flask body */}
         <Path
-          fill="url(#fml-metal)"
-          stroke="#1E293B"
-          strokeWidth={3}
-          d={GEAR_PATH}
+          d="M 172,92 L 228,92 C 234,92 234,104 226,106 L 226,158 L 284,254 C 292,268 282,284 266,284 L 134,284 C 118,284 108,268 116,254 L 174,158 L 174,106 C 166,104 166,92 172,92 Z"
+          fill="url(#flask-dark)"
+          stroke="url(#flask-metal)"
+          strokeWidth={6}
+          strokeLinejoin="round"
         />
-      </AnimatedG>
 
-      {/* Inner rings — static */}
-      <Circle cx={200} cy={200} r={95} fill="none" stroke="#0F172A" strokeWidth={10} />
-      <Circle cx={200} cy={200} r={95} fill="none" stroke="#38BDF8"  strokeWidth={4}  />
+        {/* Flask liquid */}
+        <Path
+          d="M 163,196 L 237,196 L 270,252 C 274,259 269,268 261,268 L 139,268 C 131,268 126,259 130,252 Z"
+          fill="#0B1324"
+          stroke="#38BDF8"
+          strokeWidth={1.5}
+          strokeOpacity={0.5}
+        />
 
-      {/* Flask body */}
-      <Path
-        d="M 172,92 L 228,92 C 234,92 234,104 226,106 L 226,158 L 284,254 C 292,268 282,284 266,284 L 134,284 C 118,284 108,268 116,254 L 174,158 L 174,106 C 166,104 166,92 172,92 Z"
-        fill="url(#fml-dark)"
-        stroke="url(#fml-metal)"
-        strokeWidth={6}
-        strokeLinejoin="round"
-      />
-
-      {/* Flask liquid */}
-      <Path
-        d="M 163,196 L 237,196 L 270,252 C 274,259 269,268 261,268 L 139,268 C 131,268 126,259 130,252 Z"
-        fill="#0B1324"
-        stroke="#38BDF8"
-        strokeWidth={1.5}
-        strokeOpacity={0.5}
-      />
-
-      {/* </> symbol */}
-      <Polyline
-        points="178,218 156,234 178,250"
-        fill="none" stroke="#38BDF8" strokeWidth={7}
-        strokeLinecap="round" strokeLinejoin="round"
-      />
-      <Line
-        x1={206} y1={214} x2={194} y2={254}
-        stroke="#38BDF8" strokeWidth={7} strokeLinecap="round"
-      />
-      <Polyline
-        points="222,218 244,234 222,250"
-        fill="none" stroke="#38BDF8" strokeWidth={7}
-        strokeLinecap="round" strokeLinejoin="round"
-      />
-    </Svg>
+        {/* </> symbol */}
+        <Polyline
+          points="178,218 156,234 178,250"
+          fill="none" stroke="#38BDF8" strokeWidth={7}
+          strokeLinecap="round" strokeLinejoin="round"
+        />
+        <Line
+          x1={206} y1={214} x2={194} y2={254}
+          stroke="#38BDF8" strokeWidth={7} strokeLinecap="round"
+        />
+        <Polyline
+          points="222,218 244,234 222,250"
+          fill="none" stroke="#38BDF8" strokeWidth={7}
+          strokeLinecap="round" strokeLinejoin="round"
+        />
+      </Svg>
+    </View>
   );
 }
