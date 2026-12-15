@@ -8,7 +8,7 @@
     "scheme": "mindflip",
     "userInterfaceStyle": "automatic",
     "ios": {
-      "bundleIdentifier": "com.pureplaygames.mindflip",
+      "bundleIdentifier": "com.fullmetallabs.mindflip",
       "buildNumber": "1",
       "icon": "./assets/images/icon.png",
       "supportsTablet": false,
@@ -17,10 +17,10 @@
       }
     },
     "android": {
-      "package": "com.pureplaygames.mindflip",
+      "package": "com.fullmetallabs.mindflip",
       "versionCode": 1,
       "adaptiveIcon": {
-        "backgroundColor": "#E6F4FE",
+        "backgroundColor": "#0F172A",
         "foregroundImage": "./assets/images/android-icon-foreground.png",
         "backgroundImage": "./assets/images/android-icon-background.png",
         "monochromeImage": "./assets/images/android-icon-monochrome.png"
@@ -39,7 +39,7 @@
           "backgroundColor": "#0F172A",
           "android": {
             "image": "./assets/images/splash-icon.png",
-            "imageWidth": 76
+            "imageWidth": 280
           }
         }
       ],

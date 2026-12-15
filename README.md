@@ -100,4 +100,4 @@ Mind Flip no recopila datos personales ni usa publicidad. Los puntajes y apodos 
 
 ---
 
-Desarrollado por **PurePlay Games** · Chile 🇨🇱
+Desarrollado por **Full Metal Labs** · Chile 🇨🇱

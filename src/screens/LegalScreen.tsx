@@ -13,7 +13,7 @@ import { Header } from '@/components/Header';
 import { useTheme } from '@/hooks/useTheme';
 import type { AppTheme } from '@/config/theme';
 
-const DEVELOPER = 'PurePlay Games';
+const DEVELOPER = 'Full Metal Labs';
 const EMAIL     = 'oswmoena@gmail.com';
 const APP_NAME  = 'Mind Flip';
 
